@@ -1,37 +1,331 @@
-*{
+/**{*/
+/*    margin: 0;*/
+/*    padding: 0;*/
+/*    box-sizing: border-box;*/
+/*}*/
+/*.body{*/
+/*    color: white;*/
+/*    background-color: #252525;*/
+/*}*/
+/*img{*/
+/*    max-width: 100%;*/
+/*}*/
+/*.header{*/
+/*    background-color: #9d4642;*/
+/*    color: white;*/
+/*}*/
+/*.header-menu{*/
+/*    display: flex;*/
+/*    justify-content: flex-end;*/
+/*    gap: 48px;*/
+/*    list-style-type: none;*/
+/*    align-items: baseline;*/
+/*}*/
+/*.header-nav{*/
+/*    display: flex;*/
+/*    justify-content: flex-end;*/
+/*    padding-bottom: 40px;*/
+/*    padding-top: 41px;*/
+/*}*/
+/*.header-btn{*/
+/*    border: none;*/
+/*    background-color: #9d1d19;*/
+/*    color: white;*/
+/*    padding: 20px 15px;*/
+/*    border-radius: 10px;*/
+/*    box-shadow: 0 0 20px rgba(149, 0, 8, 0.8)*/
+/*}*/
+/* Общие настройки страницы */
+body {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-.body{
+    background: #0a0a0a;
     color: white;
-    background-color: #252525;
+    font-family: 'Inter', sans-serif;
 }
-img{
-    max-width: 100%;
-}
-.header{
-    background-color: #9d4642;
-    color: white;
-}
-.header-menu{
+
+/* Контейнер шапки */
+.site-header {
+    position: fixed; /* Прижимаем к верху */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* Высота шапки */
     display: flex;
-    justify-content: flex-end;
-    gap: 48px;
-    list-style-type: none;
-    align-items: baseline;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 5, 5, 0.8); /* Полупрозрачный фон */
+    backdrop-filter: blur(10px); /* Эффект матового стекла */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
 }
-.header-nav{
+
+.premium-text {
+    font-weight: 900;
+    font-size: 1.5rem; /* Уменьшили размер для шапки */
+    text-transform: uppercase;
+    color: transparent;
+    margin: 0;
+
+    /* Градиент */
+    background: linear-gradient(45deg, #fff, #666, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    /* Анимация (один раз для появления + бесконечный перелив) */
+    animation:
+            headerReveal 2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+            shimmer 5s linear infinite;
+}
+
+/* Анимация появления сверху вниз */
+@keyframes headerReveal {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        letter-spacing: 15px;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        letter-spacing: 4px;
+        transform: translateY(0);
+    }
+}
+
+/* Постоянный мягкий перелив */
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
+/* Отступ для основного контента, чтобы его не закрывала шапка */
+/* Контейнер для центровки */
+.hero {
+    height: calc(100vh - 80px);
     display: flex;
-    justify-content: flex-end;
-    padding-bottom: 40px;
-    padding-top: 41px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
-.header-btn{
-    border: none;
-    background-color: #9d1d19;
-    color: white;
-    padding: 20px 15px;
+
+/* Уменьшенный и аккуратный заголовок */
+.main-title {
+    font-size: 3.5rem; /* Уменьшили с 8rem */
+    font-weight: 300;  /* Сделали шрифт тоньше для элегантности */
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    margin: 0;
+    overflow: hidden; /* Нужно для эффекта раскрытия */
+}
+
+.main-title span {
+    display: block;
+    opacity: 0;
+    transform: translateY(100%); /* Прячем текст внизу */
+    animation: revealUp 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.line-1 { animation-delay: 0.8s !important; }
+.line-2 {
+    animation-delay: 1s !important;
+    font-weight: 700; /* Второе слово сделаем акцентным */
+    color: #a1a1a1;
+}
+
+/* Компактный подзаголовок */
+.subtitle {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: #666;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards 1.8s;
+}
+
+/* Новая анимация "выплывания" */
+@keyframes revealUp {
+    0% {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.content-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 40px;
+    gap: 60px;
+}
+
+/* Текстовая часть слева */
+.text-side {
+    flex: 1;
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: slideInRight 1.5s ease forwards 2.2s; /* Появляется после заголовков */
+}
+
+.side-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.side-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.line-decorator {
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(90deg, #fff, transparent);
+}
+
+/* Картинка справа */
+.image-side {
+    flex: 1;
+    opacity: 0;
+    transform: translateX(50px);
+    animation: slideInRight 1.5s ease forwards 2.5s;
+}
+
+.image-wrapper {
+    position: relative;
+    overflow: hidden;
     border-radius: 10px;
-    box-shadow: 0 0 20px rgba(149, 0, 8, 0.8)
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
+
+.image-wrapper img {
+    width: 100%;
+    display: block;
+    transition: transform 0.8s ease;
+    filter: grayscale(0.5);
+}
+
+/* Эффект при наведении на картинку */
+.image-wrapper:hover img {
+    transform: scale(1.05);
+    filter: grayscale(0);
+}
+
+/* Анимация появления */
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Для мобильных устройств */
+@media (max-width: 900px) {
+    .content-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .line-decorator { margin: 0 auto; }
+}
+
+/* Если картинка вдруг не загрузится, покажем стильный градиент */
+.img-fallback {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.img-fallback::after {
+    content: 'IMAGE ART';
+    color: rgba(255,255,255,0.1);
+    font-weight: 900;
+    font-size: 2rem;
+    letter-spacing: 10px;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    filter: brightness(0.7) contrast(1.2); /* Придаем атмосферности */
+    transition: all 0.6s ease;
+}
+
+.image-wrapper:hover img {
+    filter: brightness(1) contrast(1);
+    transform: scale(1.03);
+}
+
+.image-wrapper {
+    position: relative;
+    overflow: visible; /* Важно: свечение выходит за границы */
+    border-radius: 10px;
+    background: #000;
+
+    /* Основное статичное свечение */
+    box-shadow:
+            0 0 20px rgba(255, 255, 255, 0.05),
+            0 0 40px rgba(255, 255, 255, 0.1);
+
+    /* Анимация пульсации */
+    animation: glowPulse 4s ease-in-out infinite alternate 2.5s;
+}
+
+/* Создаем "ауру" вокруг картинки через псевдоэлемент */
+.image-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -5px; left: -5px; right: -5px; bottom: -5px;
+    z-index: -1;
+    background: linear-gradient(45deg, #be001c, #333, #0015ba);
+    background-size: 400%;
+    border-radius: 12px;
+    opacity: 0.3; /* Мягкое свечение */
+    filter: blur(20px);
+    animation: glowMove 10s linear infinite;
+}
+
+/* Анимация пульсации яркости */
+@keyframes glowPulse {
+    from {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    to {
+        box-shadow: 0 0 50px rgba(255, 255, 255, 0.2),
+        0 0 100px rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Анимация перелива цветов в ауре */
+@keyframes glowMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Усиливаем эффект при наведении */
+.image-wrapper:hover::before {
+    opacity: 0.6;
+    filter: blur(30px);
+    transition: 0.5s;
+}
+
